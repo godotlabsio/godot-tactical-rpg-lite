@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://drwxdwcvncsg7"]
+
+[ext_resource type="Script" uid="uid://blh5bh7tg34cq" path="res://scenes/actions/move_action.gd" id="1_kj8oy"]
+[ext_resource type="Texture2D" uid="uid://deflemhp5l8k0" path="res://assets/ui/direction.png" id="2_ptsfd"]
+
+[node name="MoveAction" type="Node"]
+script = ExtResource("1_kj8oy")
+action_id = "move_action"
+action_name = "Move"
+action_icon = ExtResource("2_ptsfd")
+metadata/_custom_type_script = "uid://t771hnc860qt"

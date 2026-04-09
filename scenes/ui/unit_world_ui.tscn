@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://deffu7uarlptg"]
+
+[ext_resource type="Script" uid="uid://c12w1bvvkucy1" path="res://scenes/ui/unit_world_ui.gd" id="1_nryfd"]
+[ext_resource type="FontFile" uid="uid://cxcxqq0ewo7ue" path="res://assets/fonts/FantasyRPGtext.ttf" id="2_nryfd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0r27o"]
+bg_color = Color(0.0728426, 0.0728426, 0.0728426, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_72qod"]
+bg_color = Color(0.809154, 0.237247, 0.23897, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.0745098, 0.0745098, 0.0745098, 1)
+
+[node name="UnitWorldUI" type="Node2D" unique_id=212587552]
+script = ExtResource("1_nryfd")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=220477074]
+custom_minimum_size = Vector2(24, 4)
+offset_right = 24.0
+offset_bottom = 4.0
+theme_override_styles/background = SubResource("StyleBoxFlat_0r27o")
+theme_override_styles/fill = SubResource("StyleBoxFlat_72qod")
+value = 50.0
+show_percentage = false
+
+[node name="ActionPointLabel" type="Label" parent="." unique_id=976793923]
+offset_left = -7.0
+offset_top = -18.0
+offset_right = 33.0
+offset_bottom = 5.0
+theme_override_fonts/font = ExtResource("2_nryfd")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://o3as63goscch"]
+
+[ext_resource type="Script" uid="uid://dq5n5yd4ewaau" path="res://scenes/units/unit.gd" id="1_qgilm"]
+[ext_resource type="SpriteFrames" uid="uid://cp05k0r53xonh" path="res://resources/animations/player_animations/knight_animation.tres" id="2_fe0lq"]
+[ext_resource type="PackedScene" uid="uid://dwvobh3ldif6i" path="res://scenes/managers/actions_manager.tscn" id="3_cx6aj"]
+[ext_resource type="PackedScene" uid="uid://drwxdwcvncsg7" path="res://scenes/actions/move_action.tscn" id="4_6k8ya"]
+[ext_resource type="PackedScene" uid="uid://bnyv2n21m2bo6" path="res://scenes/units/health.tscn" id="6_rk2mp"]
+[ext_resource type="PackedScene" uid="uid://deffu7uarlptg" path="res://scenes/ui/unit_world_ui.tscn" id="7_44d7s"]
+[ext_resource type="Script" uid="uid://26h2oagvfsib" path="res://scenes/units/unit_area.gd" id="8_fe0lq"]
+[ext_resource type="AudioStream" uid="uid://dnqv7dexujgnf" path="res://assets/sounds/GS1_Hit_1.wav" id="8_mvvv6"]
+[ext_resource type="AudioStream" uid="uid://c0rkb7rot2ww4" path="res://assets/sounds/GS1_Hit_2.wav" id="9_npoq2"]
+[ext_resource type="AudioStream" uid="uid://d3krt2qy1i5gp" path="res://assets/sounds/GS1_Hit_3.wav" id="10_v7yoe"]
+[ext_resource type="AudioStream" uid="uid://bjbjtf4x3ah5a" path="res://assets/sounds/GS2_Fall_1.wav" id="11_mvvv6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44d7s"]
+size = Vector2(16, 16)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_v7yoe"]
+streams_count = 3
+stream_0/stream = ExtResource("8_mvvv6")
+stream_1/stream = ExtResource("9_npoq2")
+stream_2/stream = ExtResource("10_v7yoe")
+
+[node name="Unit" type="Node2D" unique_id=1017032608]
+script = ExtResource("1_qgilm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1531088232]
+position = Vector2(0, -4)
+sprite_frames = ExtResource("2_fe0lq")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="WeaponSlot" type="Node2D" parent="AnimatedSprite2D" unique_id=2117126771]
+position = Vector2(3, 6)
+
+[node name="ActionsManager" parent="." unique_id=1344227398 instance=ExtResource("3_cx6aj")]
+
+[node name="MoveAction" parent="ActionsManager" unique_id=1804840342 instance=ExtResource("4_6k8ya")]
+
+[node name="UnitArea" type="Area2D" parent="." unique_id=1693895811]
+script = ExtResource("8_fe0lq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnitArea" unique_id=775866919]
+shape = SubResource("RectangleShape2D_44d7s")
+
+[node name="Health" parent="." unique_id=1787046684 instance=ExtResource("6_rk2mp")]
+
+[node name="UnitWorldUI" parent="." unique_id=888516943 node_paths=PackedStringArray("unit", "health") instance=ExtResource("7_44d7s")]
+position = Vector2(-12, -19)
+unit = NodePath("..")
+health = NodePath("../Health")
+
+[node name="Sounds" type="Node" parent="." unique_id=801860492]
+
+[node name="UnitHitSoundPlayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1485045628]
+stream = SubResource("AudioStreamRandomizer_v7yoe")
+
+[node name="UnitDeadSoundPlayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1207689393]
+stream = ExtResource("11_mvvv6")

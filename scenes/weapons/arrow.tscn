@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://clj0mnln8hguo"]
+
+[ext_resource type="Script" uid="uid://c57x4n3rutpju" path="res://scenes/weapons/projectile.gd" id="1_j1yim"]
+[ext_resource type="PackedScene" uid="uid://2fkjj1qwwnx7" path="res://scenes/effect/impact_effect.tscn" id="2_spdgb"]
+[ext_resource type="Texture2D" uid="uid://n6erypy14h33" path="res://assets/weapons/Arrow02.png" id="3_spdgb"]
+
+[node name="Arrow" type="Node2D" unique_id=50199348]
+script = ExtResource("1_j1yim")
+impact_effect_scene = ExtResource("2_spdgb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=390764883]
+rotation = -1.5708
+texture = ExtResource("3_spdgb")

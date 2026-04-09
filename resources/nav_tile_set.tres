@@ -1,0 +1,16 @@
+[gd_resource type="TileSet" format=3 uid="uid://20ec0pflaaet"]
+
+[ext_resource type="Texture2D" uid="uid://bfnxgtke1gyxq" path="res://assets/grids/NaviData.png" id="1_jfmu7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ogqkd"]
+texture = ExtResource("1_jfmu7")
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[resource]
+physics_layer_0/collision_layer = 2
+custom_data_layer_0/name = "walkable"
+custom_data_layer_0/type = 1
+sources/0 = SubResource("TileSetAtlasSource_ogqkd")

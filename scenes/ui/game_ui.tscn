@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://goxxisgevnnh"]
+
+[ext_resource type="Script" uid="uid://drqgppbck14j8" path="res://scenes/ui/unit_actions_ui.gd" id="1_gwk6t"]
+[ext_resource type="Theme" uid="uid://dco2nlhqo3r1r" path="res://resources/ui_theme.tres" id="1_ru5ln"]
+[ext_resource type="PackedScene" uid="uid://b02e6lhwxhtev" path="res://scenes/ui/action_card_ui.tscn" id="2_xjfbv"]
+[ext_resource type="Script" uid="uid://7j278crikg2s" path="res://scenes/ui/turn_ui.gd" id="3_bma8u"]
+[ext_resource type="Script" uid="uid://huj5u84otk7q" path="res://scenes/ui/game_end_ui.gd" id="4_fct72"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=1387289603]
+
+[node name="UnitActionsUI" type="MarginContainer" parent="." unique_id=2067346415]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_ru5ln")
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_gwk6t")
+action_button_scene = ExtResource("2_xjfbv")
+
+[node name="MarginContainer" type="MarginContainer" parent="UnitActionsUI" unique_id=311300642]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="ActionContainer" type="HBoxContainer" parent="UnitActionsUI/MarginContainer" unique_id=1362227385]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TurnUI" type="MarginContainer" parent="." unique_id=1167442345]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_ru5ln")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("3_bma8u")
+
+[node name="EndTurnButton" type="Button" parent="TurnUI" unique_id=1827517319]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "End Turn"
+
+[node name="TurnLabel" type="Label" parent="TurnUI" unique_id=912986825]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Player Turn"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameEndUI" type="MarginContainer" parent="." unique_id=437586266]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("1_ru5ln")
+script = ExtResource("4_fct72")
+
+[node name="PanelContainer" type="PanelContainer" parent="GameEndUI" unique_id=635763239]
+custom_minimum_size = Vector2(192, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="GameEndUI/PanelContainer" unique_id=398428285]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameEndUI/PanelContainer/MarginContainer" unique_id=1177590259]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="GameEndUI/PanelContainer/MarginContainer/VBoxContainer" unique_id=1901884980]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Defeat"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameEndUI/PanelContainer/MarginContainer/VBoxContainer" unique_id=790524254]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Restart Battle"

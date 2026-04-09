@@ -1,0 +1,43 @@
+[gd_resource type="Theme" format=3 uid="uid://dco2nlhqo3r1r"]
+
+[ext_resource type="FontFile" uid="uid://cxcxqq0ewo7ue" path="res://assets/fonts/FantasyRPGtext.ttf" id="1_qosx5"]
+[ext_resource type="Texture2D" uid="uid://bwtys85j4bbwo" path="res://assets/ui/GUI.png" id="2_m7jai"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m7jai"]
+texture = ExtResource("2_m7jai")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 10.0
+region_rect = Rect2(96, 352, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yl303"]
+texture = ExtResource("2_m7jai")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 10.0
+region_rect = Rect2(2, 354, 94, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybqih"]
+texture = ExtResource("2_m7jai")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 10.0
+region_rect = Rect2(192, 352, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qosx5"]
+texture = ExtResource("2_m7jai")
+texture_margin_left = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(22, 1602, 468, 316)
+
+[resource]
+Button/fonts/font = ExtResource("1_qosx5")
+Button/styles/hover = SubResource("StyleBoxTexture_m7jai")
+Button/styles/normal = SubResource("StyleBoxTexture_yl303")
+Button/styles/pressed = SubResource("StyleBoxTexture_ybqih")
+Label/fonts/font = ExtResource("1_qosx5")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_qosx5")

@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://6q8mkdjqu66y"]
+
+[ext_resource type="TileSet" uid="uid://20ec0pflaaet" path="res://resources/nav_tile_set.tres" id="1_386oa"]
+[ext_resource type="Script" uid="uid://dwlk7lvlhpcwg" path="res://scenes/level_scene.gd" id="1_eohcs"]
+[ext_resource type="PackedScene" uid="uid://goxxisgevnnh" path="res://scenes/ui/game_ui.tscn" id="1_fkwfp"]
+[ext_resource type="Script" uid="uid://cpyme167b602x" path="res://grids/nav_layer.gd" id="2_bl4ss"]
+[ext_resource type="PackedScene" uid="uid://3rd2cuiroa1r" path="res://scenes/state_machine/state_machine.tscn" id="3_1lj4f"]
+[ext_resource type="TileSet" uid="uid://nwkq8wvj7b52" path="res://resources/dungeon_tile_set.tres" id="3_78t5s"]
+[ext_resource type="Script" uid="uid://didvspxlymrog" path="res://scenes/state_machine/player_turn_state.gd" id="4_cu2va"]
+[ext_resource type="TileSet" uid="uid://b52nneaegqb0b" path="res://resources/visualize_tile_set.tres" id="5_2m3ut"]
+[ext_resource type="Script" uid="uid://bgimgl8e4m745" path="res://scenes/state_machine/enemy_turn_state.gd" id="5_78t5s"]
+[ext_resource type="Script" uid="uid://dh6qecghmwlbc" path="res://scenes/camera_controller.gd" id="13_lkilr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78t5s"]
+size = Vector2(753, 456)
+
+[node name="LevelScene" type="Node" unique_id=1735073756 node_paths=PackedStringArray("player_spawn_positions")]
+script = ExtResource("1_eohcs")
+player_spawn_positions = [NodePath("PlayerUnits/PlayerSpawnPosition"), NodePath("PlayerUnits/PlayerSpawnPosition2")]
+
+[node name="GameUI" parent="." unique_id=1866458726 instance=ExtResource("1_fkwfp")]
+
+[node name="Map" type="Node" parent="." unique_id=1545655365]
+
+[node name="DungeonFloor" type="TileMapLayer" parent="Map" unique_id=1216698198]
+tile_set = ExtResource("3_78t5s")
+
+[node name="DungeonWallLayer" type="TileMapLayer" parent="Map" unique_id=479787414]
+tile_set = ExtResource("3_78t5s")
+
+[node name="DungeonDecoration" type="TileMapLayer" parent="Map" unique_id=1533875796]
+tile_set = ExtResource("3_78t5s")
+
+[node name="NavLayer" type="TileMapLayer" parent="Map" unique_id=1833543559]
+modulate = Color(1, 1, 1, 0.392157)
+tile_set = ExtResource("1_386oa")
+script = ExtResource("2_bl4ss")
+
+[node name="VisualLayer" type="TileMapLayer" parent="Map" unique_id=1191741434]
+tile_set = ExtResource("5_2m3ut")
+
+[node name="StateMachine" parent="." unique_id=2016594333 node_paths=PackedStringArray("starting_state") instance=ExtResource("3_1lj4f")]
+starting_state = NodePath("PlayerTurnState")
+
+[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=1528419783]
+script = ExtResource("4_cu2va")
+state_name = "PlayerTurnState"
+metadata/_custom_type_script = "uid://bk2iyxxxyjxoa"
+
+[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=1121644512]
+script = ExtResource("5_78t5s")
+state_name = "EnemyTurnState"
+metadata/_custom_type_script = "uid://bk2iyxxxyjxoa"
+
+[node name="EnemyUnits" type="Node" parent="." unique_id=1646903501]
+
+[node name="PlayerUnits" type="Node" parent="." unique_id=1326878422]
+
+[node name="PlayerSpawnPosition" type="Node2D" parent="PlayerUnits" unique_id=586949620]
+position = Vector2(184, 184)
+
+[node name="PlayerSpawnPosition2" type="Node2D" parent="PlayerUnits" unique_id=93906252]
+position = Vector2(168, 248)
+
+[node name="CameraController" type="Node2D" parent="." unique_id=323785151]
+position = Vector2(320, 181)
+script = ExtResource("13_lkilr")
+
+[node name="Camera2D" type="Camera2D" parent="CameraController" unique_id=287599563]
+
+[node name="CameraBoundary" type="Area2D" parent="." unique_id=2056769889]
+position = Vector2(314, 187)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraBoundary" unique_id=18708451]
+position = Vector2(16.5, -6)
+shape = SubResource("RectangleShape2D_78t5s")
+disabled = true

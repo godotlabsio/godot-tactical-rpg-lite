@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/unit_stats.gd" id="1_1"]
+
+[resource]
+script = ExtResource("1_1")
+max_health = 50
+action_points = 4
+attack_power = 5
+is_enemy = false

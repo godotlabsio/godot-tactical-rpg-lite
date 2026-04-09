@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://mw33kxbw0ou3"]
+
+[ext_resource type="Script" uid="uid://dv3h5knbskj82" path="res://scenes/weapons/sword.gd" id="1_3pnln"]
+[ext_resource type="Texture2D" uid="uid://bkw6ay0ujd57s" path="res://assets/weapons/Gold_Sword.png" id="2_3pnln"]
+
+[sub_resource type="Animation" id="Animation_58ehi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3pnln"]
+resource_name = "attack"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"deal_damage"
+}, {
+"args": [],
+"method": &"animation_finished"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gwb47"]
+_data = {
+&"RESET": SubResource("Animation_58ehi"),
+&"attack": SubResource("Animation_3pnln")
+}
+
+[node name="Sword" type="Node2D" unique_id=1514367696]
+script = ExtResource("1_3pnln")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1958757524]
+position = Vector2(0, -6)
+texture = ExtResource("2_3pnln")
+hframes = 4
+vframes = 4
+frame = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1287684713]
+libraries/ = SubResource("AnimationLibrary_gwb47")

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://b02e6lhwxhtev"]
+
+[ext_resource type="Theme" uid="uid://dco2nlhqo3r1r" path="res://resources/ui_theme.tres" id="1_2qhpl"]
+[ext_resource type="Script" uid="uid://d4iilfql54yt0" path="res://scenes/ui/action_card_ui.gd" id="1_sh7nq"]
+
+[node name="ActionCardUI" type="Button"]
+custom_minimum_size = Vector2(24, 24)
+theme = ExtResource("1_2qhpl")
+script = ExtResource("1_sh7nq")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 20.0
+offset_bottom = 20.0
+expand_mode = 2

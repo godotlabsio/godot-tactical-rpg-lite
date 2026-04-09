@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://crdgbe746b5wv"]
+
+[ext_resource type="Script" uid="uid://47vslyyimcua" path="res://scenes/autoloads/audio_manager.gd" id="1_enqet"]
+[ext_resource type="AudioStream" uid="uid://cunfsc65vb8u0" path="res://assets/sounds/SFX_Select.wav" id="2_3s268"]
+[ext_resource type="AudioStream" uid="uid://3yd8uovcoqo" path="res://assets/sounds/POL-unbeatable-guild-short.wav" id="3_enqet"]
+
+[node name="AudioManager" type="Node" unique_id=1797142373]
+script = ExtResource("1_enqet")
+
+[node name="ClickSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=283010577]
+stream = ExtResource("2_3s268")
+
+[node name="MusicStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1933183028]
+stream = ExtResource("3_enqet")
+autoplay = true

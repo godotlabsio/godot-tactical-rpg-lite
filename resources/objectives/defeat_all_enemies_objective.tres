@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DefeatAllEnemiesObjective" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://objectives/defeat_all_enemies_objective.gd" id="1_1"]
+
+[resource]
+script = ExtResource("1_1")
+objective_name = "Defeat All Enemies"

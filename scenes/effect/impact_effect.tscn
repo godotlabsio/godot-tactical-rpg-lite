@@ -1,0 +1,66 @@
+[gd_scene load_steps=11 format=3 uid="uid://2fkjj1qwwnx7"]
+
+[ext_resource type="Texture2D" uid="uid://ugxnlld5gemb" path="res://assets/effect/SPS_Explosion.png" id="1_024pc"]
+[ext_resource type="Script" uid="uid://co7jwu6gvuc62" path="res://scenes/effect/impact_effect.gd" id="2_0n18t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n18t"]
+atlas = ExtResource("1_024pc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xl4m"]
+atlas = ExtResource("1_024pc")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkxvu"]
+atlas = ExtResource("1_024pc")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr4d0"]
+atlas = ExtResource("1_024pc")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15k7d"]
+atlas = ExtResource("1_024pc")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3fo8"]
+atlas = ExtResource("1_024pc")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7n3o"]
+atlas = ExtResource("1_024pc")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chi7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n18t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xl4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr4d0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15k7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3fo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7n3o")
+}],
+"loop": false,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="ImpactEffect" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_chi7a")
+autoplay = "default"
+script = ExtResource("2_0n18t")

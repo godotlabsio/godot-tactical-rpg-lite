@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3 uid="uid://b4eq1myp5sncc"]
+
+[ext_resource type="PackedScene" uid="uid://o3as63goscch" path="res://scenes/units/unit.tscn" id="1_lau0x"]
+[ext_resource type="SpriteFrames" uid="uid://dyyon500m8jut" path="res://resources/animations/enemy_animations/enemy_knight_animation.tres" id="2_87f5i"]
+[ext_resource type="PackedScene" uid="uid://mp0mcyd66c1u" path="res://scenes/actions/sword_action.tscn" id="3_hun5c"]
+[ext_resource type="Script" uid="uid://wqeyq8r5228m" path="res://scenes/units/enemy_units/knight_enemy_ai.gd" id="4_8rwpj"]
+[ext_resource type="Resource" path="res://resources/unit_stats/enemy_knight_stats.tres" id="5_stats"]
+
+[node name="EnemyKnightUnit" instance=ExtResource("1_lau0x")]
+is_enemy = true
+unit_stats = ExtResource("5_stats")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("2_87f5i")
+
+[node name="BasicAttack" parent="ActionsManager" index="1" instance=ExtResource("3_hun5c")]
+
+[node name="EnemyAI" type="Node" parent="." index="2" node_paths=PackedStringArray("unit")]
+script = ExtResource("4_8rwpj")
+unit = NodePath("..")
+metadata/_custom_type_script = "uid://c0f881ba4bkbp"

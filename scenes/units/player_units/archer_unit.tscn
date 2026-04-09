@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://v7hswvpgrcop"]
+
+[ext_resource type="PackedScene" uid="uid://o3as63goscch" path="res://scenes/units/unit.tscn" id="1_737vn"]
+[ext_resource type="SpriteFrames" uid="uid://cd4w4csypw3x1" path="res://resources/animations/player_animations/archer_animation.tres" id="2_0kdtn"]
+[ext_resource type="PackedScene" uid="uid://dlf0n6tfkewb5" path="res://scenes/actions/bow_action.tscn" id="3_gu00d"]
+[ext_resource type="Resource" path="res://resources/unit_stats/archer_stats.tres" id="4_stats"]
+
+[node name="ArcherUnit" unique_id=1626405358 instance=ExtResource("1_737vn")]
+unit_stats = ExtResource("4_stats")
+action_points = 4
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("2_0kdtn")
+frame_progress = 0.6471486
+
+[node name="BasicAttack" parent="ActionsManager" index="1" unique_id=974719982 instance=ExtResource("3_gu00d")]
+
+[node name="Health" parent="." index="3"]
+max_health = 50

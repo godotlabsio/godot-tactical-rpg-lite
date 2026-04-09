@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwvobh3ldif6i"]
+
+[ext_resource type="Script" uid="uid://dlj2v56es3c1j" path="res://scenes/managers/actions_manager.gd" id="1_hlk4k"]
+
+[node name="ActionsManager" type="Node"]
+script = ExtResource("1_hlk4k")

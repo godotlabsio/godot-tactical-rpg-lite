@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://7cpgq2ictbqn"]
+
+[ext_resource type="PackedScene" uid="uid://o3as63goscch" path="res://scenes/units/unit.tscn" id="1_4avms"]
+[ext_resource type="PackedScene" uid="uid://mp0mcyd66c1u" path="res://scenes/actions/sword_action.tscn" id="2_dlao5"]
+[ext_resource type="Resource" path="res://resources/unit_stats/knight_stats.tres" id="3_stats"]
+
+[node name="KnightUnit" unique_id=1910900449 instance=ExtResource("1_4avms")]
+unit_stats = ExtResource("3_stats")
+action_points = 4
+
+[node name="BasicAttack" parent="ActionsManager" index="1" unique_id=127839139 instance=ExtResource("2_dlao5")]
+
+[node name="Health" parent="." index="3"]
+max_health = 50

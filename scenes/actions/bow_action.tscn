@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dlf0n6tfkewb5"]
+
+[ext_resource type="Script" uid="uid://bhb7nxx2l5226" path="res://scenes/actions/bow_action.gd" id="1_1iuos"]
+[ext_resource type="PackedScene" uid="uid://d3ucncfoo4ifw" path="res://scenes/weapons/bow.tscn" id="2_qn12m"]
+[ext_resource type="Texture2D" uid="uid://b3eiwhm7jv7hy" path="res://assets/ui/SPS_Items.png" id="3_e6kpu"]
+[ext_resource type="AudioStream" uid="uid://de66yk4ywuglq" path="res://assets/sounds/GS2_Traps_Arrow_1.wav" id="4_b7kfb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7kfb"]
+atlas = ExtResource("3_e6kpu")
+region = Rect2(32, 24, 8, 8)
+
+[node name="BasicAttack" type="Node" unique_id=354910634]
+script = ExtResource("1_1iuos")
+bow_scene = ExtResource("2_qn12m")
+action_id = "basic_attack"
+action_name = "Basic Attack"
+action_icon = SubResource("AtlasTexture_b7kfb")
+grid_color = Color(0.792033, 0.197775, 0.722935, 1)
+metadata/_custom_type_script = "uid://t771hnc860qt"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=868540577]
+stream = ExtResource("4_b7kfb")

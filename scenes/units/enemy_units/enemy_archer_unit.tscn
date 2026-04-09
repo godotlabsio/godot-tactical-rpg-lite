@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3 uid="uid://gmwa2oydyowj"]
+
+[ext_resource type="PackedScene" uid="uid://o3as63goscch" path="res://scenes/units/unit.tscn" id="1_jctlo"]
+[ext_resource type="SpriteFrames" uid="uid://blq6jcpln3spb" path="res://resources/animations/enemy_animations/enemy_archer_animation.tres" id="2_ax2m5"]
+[ext_resource type="PackedScene" uid="uid://dlf0n6tfkewb5" path="res://scenes/actions/bow_action.tscn" id="3_0kxg3"]
+[ext_resource type="Script" uid="uid://kf76yocjogbs" path="res://scenes/units/enemy_units/archer_enemy_ai.gd" id="4_lyf2x"]
+[ext_resource type="Resource" path="res://resources/unit_stats/enemy_archer_stats.tres" id="5_stats"]
+
+[node name="EnemyArcherUnit" instance=ExtResource("1_jctlo")]
+is_enemy = true
+unit_stats = ExtResource("5_stats")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("2_ax2m5")
+
+[node name="BasicAttack" parent="ActionsManager" index="1" instance=ExtResource("3_0kxg3")]
+
+[node name="EnemyAI" type="Node" parent="." index="2" node_paths=PackedStringArray("unit")]
+script = ExtResource("4_lyf2x")
+unit = NodePath("..")
+metadata/_custom_type_script = "uid://c0f881ba4bkbp"

@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3 uid="uid://d3ucncfoo4ifw"]
+
+[ext_resource type="Script" uid="uid://c46bqtanj0cik" path="res://scenes/weapons/bow.gd" id="1_pevdf"]
+[ext_resource type="Texture2D" uid="uid://d4hioujq4fu8h" path="res://assets/weapons/Bow.png" id="1_xdfa1"]
+[ext_resource type="PackedScene" uid="uid://clj0mnln8hguo" path="res://scenes/weapons/arrow.tscn" id="2_wr7d4"]
+
+[sub_resource type="Animation" id="Animation_xdfa1"]
+resource_name = "shoot"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}, {
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_pevdf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wr7d4"]
+_data = {
+&"RESET": SubResource("Animation_pevdf"),
+&"shoot": SubResource("Animation_xdfa1")
+}
+
+[node name="Bow" type="Node2D"]
+script = ExtResource("1_pevdf")
+arrow_scene = ExtResource("2_wr7d4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_xdfa1")
+hframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wr7d4")
+}
+
+[node name="ShootPoint" type="Node2D" parent="."]

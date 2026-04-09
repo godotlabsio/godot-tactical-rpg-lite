@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://mp0mcyd66c1u"]
+
+[ext_resource type="Script" uid="uid://obmkb7ae7kei" path="res://scenes/actions/sword_action.gd" id="1_if1y4"]
+[ext_resource type="PackedScene" uid="uid://mw33kxbw0ou3" path="res://scenes/weapons/sword.tscn" id="2_suy7u"]
+[ext_resource type="Texture2D" uid="uid://b3eiwhm7jv7hy" path="res://assets/ui/SPS_Items.png" id="3_3hgcy"]
+[ext_resource type="AudioStream" uid="uid://biqfd6q2e3a2c" path="res://assets/sounds/GS1_Damage_1.wav" id="4_7mkfv"]
+[ext_resource type="AudioStream" uid="uid://clirbgvpshjed" path="res://assets/sounds/GS1_Damage_2.wav" id="5_48txw"]
+[ext_resource type="AudioStream" uid="uid://w3j5f7ui2hnf" path="res://assets/sounds/GS1_Damage_3.wav" id="6_fhbmg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2kro"]
+atlas = ExtResource("3_3hgcy")
+region = Rect2(0, 24, 8, 8)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nolxv"]
+streams_count = 3
+stream_0/stream = ExtResource("4_7mkfv")
+stream_1/stream = ExtResource("5_48txw")
+stream_2/stream = ExtResource("6_fhbmg")
+
+[node name="BasicAttack" type="Node" unique_id=1562336784]
+script = ExtResource("1_if1y4")
+sword_scene = ExtResource("2_suy7u")
+action_id = "basic_attack"
+action_name = "Basic Attack"
+action_icon = SubResource("AtlasTexture_n2kro")
+grid_color = Color(0.710856, 0.156881, 0.279463, 1)
+metadata/_custom_type_script = "uid://t771hnc860qt"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=182632332]
+stream = SubResource("AudioStreamRandomizer_nolxv")

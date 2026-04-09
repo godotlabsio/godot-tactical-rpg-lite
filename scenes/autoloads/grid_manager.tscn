@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdor14d0c4ht2"]
+
+[ext_resource type="Script" uid="uid://ch8wvsv41l0bs" path="res://scenes/autoloads/grid_manager.gd" id="1_k0p4v"]
+
+[node name="GridManager" type="Node"]
+script = ExtResource("1_k0p4v")
